@@ -1,0 +1,27 @@
+{
+    "version": "2.0.2",
+    "name": "@huaiyinhcy/trans-coord",
+    "homepage": "https://huaiyinhcy.github.io/monorepo/pages/packages/trans-coord.html",
+    "dependencies": {
+        "@turf/turf": "^7.2.0"
+    },
+    "author": "huaiyinhcy",
+    "repository": "https://github.com/huaiyinhcy/monorepo",
+    "private": false,
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "type": "module",
+    "main": "src/index.ts",
+    "module": "src/index.ts",
+    "types": "src/index.ts",
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "preview": "vite preview"
+    }
+}
