@@ -1,32 +1,28 @@
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
-import { visualizer } from 'rollup-plugin-visualizer';
 
-// https://vitejs.dev/config/
 export default defineConfig({
     plugins: [dts({ include: ['src'] })],
     build: {
-        // 打包后的文件输出目录
         emptyOutDir: true,
         target: 'es2015',
         lib: {
-            name: 'trans-coord',
+            name: 'transCoord',
             entry: 'src/index.ts',
-            fileName: 'index',
-            formats: ['umd', 'es', 'cjs'],
+            formats: ['es', 'cjs', 'umd'],
+            fileName: format => {
+                if (format === 'es') return 'index.js';
+                if (format === 'cjs') return 'index.cjs';
+                return 'index.umd.cjs';
+            },
         },
         rollupOptions: {
-            external: [/^ol($|\/.*)/, /^@turf($|\/.*)/, /^lodash($|\/.*)/],
+            external: [/^@turf($|\/.*)/],
             output: {
                 globals: {
-                    ol: 'ol',
                     '@turf/turf': 'turf',
-                    lodash: '_',
                 },
             },
         },
-    },
-    resolve: {
-        extensions: ['.ts', '.js'],
     },
 });

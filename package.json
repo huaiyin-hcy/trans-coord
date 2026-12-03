@@ -1,27 +1,63 @@
 {
-    "version": "2.0.2",
     "name": "@huaiyinhcy/trans-coord",
-    "homepage": "https://huaiyinhcy.github.io/monorepo/pages/packages/trans-coord.html",
-    "dependencies": {
-        "@turf/turf": "^7.2.0"
+    "version": "2.1.0",
+    "description": "本地离线坐标转换工具，支持 Web 墨卡托（Mercator）、WGS84、高德（GCJ02）、百度（BD09）互转",
+    "keywords": [
+        "coord",
+        "coordinate",
+        "transform",
+        "wgs84",
+        "gcj02",
+        "bd09",
+        "mercator",
+        "gis"
+    ],
+    "license": "MIT",
+    "author": "huaiyin-hcy",
+    "homepage": "https://huaiyin-hcy.github.io/trans-coord/",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/huaiyin-hcy/trans-coord.git"
     },
-    "author": "huaiyinhcy",
-    "repository": "https://github.com/huaiyinhcy/monorepo",
+    "bugs": {
+        "url": "https://github.com/huaiyin-hcy/trans-coord/issues"
+    },
     "private": false,
     "publishConfig": {
         "access": "public",
         "registry": "https://registry.npmjs.org/"
     },
     "type": "module",
-    "main": "src/index.ts",
-    "module": "src/index.ts",
-    "types": "src/index.ts",
+    "sideEffects": false,
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        }
+    },
     "files": [
         "dist"
     ],
     "scripts": {
-        "dev": "vite",
-        "build": "tsc && vite build",
-        "preview": "vite preview"
+        "build": "tsc --noEmit && vite build",
+        "docs:dev": "vitepress dev docs",
+        "docs:build": "vitepress build docs",
+        "docs:preview": "vitepress preview docs",
+        "prepublishOnly": "pnpm build"
+    },
+    "dependencies": {
+        "@turf/turf": "^7.2.0"
+    },
+    "devDependencies": {
+        "ol": "^10.11.0",
+        "typescript": "^5.8.0",
+        "vite": "^6.3.0",
+        "vite-plugin-dts": "^4.5.0",
+        "vitepress": "^1.6.3",
+        "vue": "^3.5.0"
     }
 }

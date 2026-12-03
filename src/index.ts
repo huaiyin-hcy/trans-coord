@@ -81,7 +81,10 @@ const merc: Merc = {
 };
 
 const wgs84: Wgs84 = {
-    toMerc: lngLat => toMercator(point(lngLat) as any).geometry.coordinates,
+    toMerc: lngLat => {
+        const t = toMercator(point(lngLat)).geometry.coordinates;
+        return [t[0], t[1]];
+    },
     toGcj02: ([lng, lat]) => {
         if (!outOfChina([lng, lat])) {
             const [dLng, dLat] = delta([lng, lat]);
@@ -129,3 +132,4 @@ const bd09: Bd09 = {
 };
 
 export { merc, wgs84, gcj02, bd09 };
+export type { Bd09, Gcj02, Merc, Wgs84 } from './types';
